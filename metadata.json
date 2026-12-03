@@ -1,0 +1,6 @@
+{
+  "name": "Melo Kaji - Personal Website",
+  "description": "Personal website and portfolio for Melo Kaji, entrepreneur and technologist.",
+  "permissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

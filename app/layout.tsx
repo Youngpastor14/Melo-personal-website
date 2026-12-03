@@ -12,9 +12,22 @@ export const metadata: Metadata = {
     description: "Building businesses and ideas with clarity, systems and intention.",
     url: "https://themelokaji.com",
     siteName: "Melo Kaji",
+    images: [
+      {
+        url: "/assets/aistudio/1aaa_2_c286830d.jpg",
+        width: 1200,
+        height: 1200,
+        alt: "Melo Kaji",
+      },
+    ],
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "Melo Kaji", description: "Entrepreneur. Technologist. Future Forger." },
+  twitter: {
+    card: "summary_large_image",
+    title: "Melo Kaji",
+    description: "Entrepreneur. Technologist. Future Forger.",
+    images: ["/assets/aistudio/1aaa_2_c286830d.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -22,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Melo Kaji",
+    image: "https://themelokaji.com/assets/aistudio/1aaa_2_c286830d.jpg",
     url: "https://themelokaji.com",
     jobTitle: "Entrepreneur and Technologist",
     description: "Entrepreneur, technologist and future forger building businesses and ideas with clarity, systems and intention.",

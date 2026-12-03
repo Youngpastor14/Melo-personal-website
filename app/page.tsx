@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -22,10 +23,16 @@ export default function HomePage() {
           </div>
           <p className="hero-footnote">Building businesses and ideas with clarity, systems and intention.</p>
         </div>
-        <div className="portrait-frame" aria-label="Portrait photograph placeholder">
-          <div className="portrait-placeholder">
-            <span className="portrait-mark">MK<span>.</span></span>
-            <span className="portrait-caption">YOUR PORTRAIT GOES HERE</span>
+        <div className="portrait-frame" aria-label="Portrait photograph of Melo Kaji">
+          <div className="portrait-container">
+            <Image
+              src="/assets/aistudio/1aaa_2_c286830d.jpg"
+              alt="Melo Kaji - Entrepreneur, Technologist & Future Forger"
+              width={700}
+              height={700}
+              priority
+              className="portrait-image"
+            />
           </div>
           <div className="portrait-index">01 / THE PERSON BEHIND THE WORK</div>
         </div>

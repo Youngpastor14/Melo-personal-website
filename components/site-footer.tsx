@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export function SiteFooter() {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "themelokaji@gmail.com";
   return (
     <footer className="site-footer">
       <div className="container footer-top">
