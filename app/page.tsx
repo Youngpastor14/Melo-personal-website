@@ -2,12 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
+import { JOURNAL_POSTS } from "@/lib/journal";
 
-const journal = [
-  { category: "Building", title: "Why I believe clarity comes before creativity", date: "A perspective" },
-  { category: "Technology", title: "Building in the age of AI", date: "An ongoing exploration" },
-  { category: "Entrepreneurship", title: "The distance between an idea and a working product", date: "A builder's note" },
-];
+const featuredNotes = JOURNAL_POSTS.slice(0, 3);
 
 export default function HomePage() {
   return (
@@ -73,12 +70,26 @@ export default function HomePage() {
       </section>
 
       <section className="section container journal-section">
-        <SectionHeading eyebrow="04 / FROM THE JOURNAL" title="Notes from the building process." description="Ideas, observations and lessons from exploring business, technology, creativity and the work of making things real." />
+        <SectionHeading eyebrow="04 / FROM THE JOURNAL" title="Notes from the building process." description="Honest stories and simple lessons from building businesses, figuring out tech, and turning ideas into things that work." />
         <div className="journal-list">
-          {journal.map((item, i) => <article className="journal-row" key={item.title}><span className="journal-index">0{i + 1}</span><div><p className="eyebrow">{item.category}</p><h3>{item.title}</h3></div><span className="journal-date">{item.date}</span><span className="arrow">↗</span></article>)}
+          {featuredNotes.map((post) => (
+            <Link href={`/journal/${post.slug}`} className="journal-row journal-row-rich" key={post.slug}>
+              <span className="journal-index">{post.number}</span>
+              <div className="journal-row-body">
+                <div className="journal-meta-line">
+                  <span>{post.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p className="journal-row-hook">{post.hook}</p>
+              </div>
+              <span className="journal-date">{post.date}</span>
+              <span className="arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
         </div>
-        <p className="coming-note">The journal is being prepared. Original writing and properly attributed curated insights will appear here.</p>
-        <Link className="text-link" href="/journal">Visit the journal <span>↗</span></Link>
+        <Link className="text-link" href="/journal">Read all notes in the journal <span>↗</span></Link>
       </section>
 
       <section className="currently-band">
