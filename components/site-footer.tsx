@@ -16,6 +16,9 @@ export function SiteFooter() {
           <Link href="/services">Services</Link>
           <Link href="/contact">Contact</Link>
           {email ? <a href={`mailto:${email}`}>Email ↗</a> : null}
+          <a href="https://wa.me/2349165025491" target="_blank" rel="noopener noreferrer">
+            WhatsApp ↗
+          </a>
         </div>
       </div>
       <div className="container footer-bottom">

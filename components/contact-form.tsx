@@ -62,6 +62,12 @@ export function ContactForm({ defaultEmail }: Props) {
     `[Inquiry] ${inquiryType} — ${name || "Project Inquiry"}`
   )}&body=${encodeURIComponent(formattedBrief)}`;
 
+  const whatsappUrl = `https://wa.me/2349165025491?text=${encodeURIComponent(
+    name || message
+      ? `Hi Melo,\n\n${formattedBrief}`
+      : "Hi Melo, I'd love to connect about a project or idea."
+  )}`;
+
   const copyToClipboard = async (
     text: string,
     setState: React.Dispatch<React.SetStateAction<CopyState>>
@@ -150,7 +156,7 @@ export function ContactForm({ defaultEmail }: Props) {
           type="button"
           onClick={() => copyToClipboard(publicEmail, setCopyEmailState)}
           className="copy-email-button"
-          aria-label={`Copy email address ${publicEmail}`}
+          aria-label="Copy contact email address"
         >
           <span className="copy-icon" aria-hidden="true">⎘</span>
           <span>
@@ -179,15 +185,23 @@ export function ContactForm({ defaultEmail }: Props) {
               </>
             ) : (
               <>
-                Thank you, <strong>{name}</strong>. Your email app should open with this brief addressed to{" "}
-                <strong>{publicEmail}</strong>. If it did not launch automatically, send it or copy the brief below.
+                Thank you, <strong>{name}</strong>. Your email app should open with your inquiry ready to send.
+                If it did not launch automatically, use one of the options below.
               </>
             )}
           </p>
 
           <div className="success-actions">
             <a href={mailtoUrl} className="button button-dark">
-              {forwardedViaServer ? "Open copy in mail app" : "Send in email app"} <span>↗</span>
+              {forwardedViaServer ? "Open copy in mail app" : "Send me a mail"} <span>↗</span>
+            </a>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-light"
+            >
+              Chat on WhatsApp <span>↗</span>
             </a>
             <button
               type="button"
@@ -313,9 +327,18 @@ export function ContactForm({ defaultEmail }: Props) {
             </button>
 
             <span className="form-footnote">
-              Prefer standard email?{" "}
+              Prefer direct contact?{" "}
               <a href={mailtoUrl} className="text-link-subtle">
-                Open mail client ↗
+                Send me a mail ↗
+              </a>{" "}
+              ·{" "}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link-subtle"
+              >
+                Chat on WhatsApp ↗
               </a>
             </span>
           </div>

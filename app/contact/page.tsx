@@ -67,9 +67,23 @@ export default function ContactPage() {
               </span>
             </div>
             <div className="meta-row">
-              <span className="meta-label">Direct Channel</span>
-              <a href={`mailto:${contactEmail}`} className="direct-email-link">
-                {contactEmail} ↗
+              <span className="meta-label">Direct Email</span>
+              <a
+                href={`mailto:${contactEmail}?subject=${encodeURIComponent("Hello Melo — Let's connect")}`}
+                className="direct-email-link"
+              >
+                Send me a mail ↗
+              </a>
+            </div>
+            <div className="meta-row">
+              <span className="meta-label">WhatsApp</span>
+              <a
+                href="https://wa.me/2349165025491"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="direct-email-link"
+              >
+                Chat on WhatsApp ↗
               </a>
             </div>
           </div>
