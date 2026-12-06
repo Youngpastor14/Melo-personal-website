@@ -19,16 +19,13 @@ const mobileLinks = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const mobileOpen = openForPath === pathname;
 
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setOpenForPath(null);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -72,7 +69,7 @@ export function SiteHeader() {
             <button
               type="button"
               className="mobile-menu-toggle"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -90,7 +87,7 @@ export function SiteHeader() {
         className={`mobile-nav-overlay ${mobileOpen ? "overlay-visible" : ""}`}
         aria-hidden={!mobileOpen}
         onClick={(e) => {
-          if (e.target === e.currentTarget) setMobileOpen(false);
+          if (e.target === e.currentTarget) setOpenForPath(null);
         }}
       >
         <div className="mobile-nav-panel">
@@ -104,7 +101,7 @@ export function SiteHeader() {
                   href={href}
                   className={`mobile-link ${isActive ? "mobile-link-active" : ""}`}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenForPath(null)}
                 >
                   <span className="mobile-link-label">
                     {label}
